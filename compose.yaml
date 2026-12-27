@@ -1,0 +1,12 @@
+services:
+  love-calculator:
+    image: chapatti/love-calculator:2.3
+    container_name: love-calculator-compose
+    ports:
+      - "5003:5000"
+    volumes:
+      - love_data:/data
+    restart: unless-stopped
+
+volumes:
+  love_data:

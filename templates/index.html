@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Calculator ❤️</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4081;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #ff4081;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff0f5;
+            border-radius: 12px;
+        }
+
+        .history {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            text-align: left;
+        }
+
+        .history h2 {
+            color: #ff4081;
+            text-align: center;
+        }
+
+        .history-item {
+            background: #fff0f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .history-item p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>💕 Love Calculator 💕</h1>
+        <p>Discover your love compatibility!</p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="name1"
+                placeholder="Your name"
+                required
+            >
+
+            <input
+                type="text"
+                name="name2"
+                placeholder="Your crush's name"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Calculate Love ❤️
+            </button>
+
+        </form>
+
+        {% if result is not none %}
+            <div class="result">
+                <h2>{{ name1 }} + {{ name2 }}</h2>
+                <h1>{{ result }}%</h1>
+                <h3>{{ message }}</h3>
+            </div>
+        {% endif %}
+
+        <div class="history">
+            <h2>📜 Calculation History</h2>
+
+            {% if history %}
+                {% for item in history %}
+                    <div class="history-item">
+                        <p><strong>{{ item[0] }} + {{ item[1] }}</strong></p>
+                        <p>Love Score: {{ item[2] }}%</p>
+                        <p>{{ item[3] }}</p>
+                        <p><small>{{ item[4] }}</small></p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No calculations saved yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</body>
+</html>
